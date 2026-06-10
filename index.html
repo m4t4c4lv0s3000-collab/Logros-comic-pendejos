@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prueba 1</title>
+</head>
+
+<body style="background:black; color:white;">
+
+<h1>🎮 Mi sistema de logros</h1>
+
+<p id="xp">⭐ Puntos: 0</p>
+
+<p id="logro1">🔒 Primer logro</p>
+<button onclick="cambiarLogro()">Puchar</button>
+
+<br><br>
+
+<p id="logro2">🔒 Presiona aquí XD</p>
+<button onclick="desbloquear2()">Puchar</button>
+<p id="link2"></p>
+
+<br><br>
+
+<p id="logro3">🔒 Logro secreto</p>
+<input type="text" id="clave">
+<button onclick="comprobar()">Comprobar</button>
+<p id="secreto"></p>
+
+<br><br>
+
+<p id="logroXD">:v</p>
+<button onclick="desbloquear4()">Comprobar</button>
+
+<br><br>
+
+<button onclick="reiniciar()">
+🔄 Reiniciar progreso
+</button>
+
+<script>
+
+let puntos = 0;
+
+if(localStorage.getItem("puntos")){
+
+  puntos = Number(localStorage.getItem("puntos"));
+
+  document.getElementById("xp").innerText =
+  "⭐ Puntos: " + puntos;
+
+}
+
+function cambiarLogro(){
+
+  document.getElementById("logro1").innerText =
+  "🏆 Primer logro DESBLOQUEADO";
+
+  puntos = puntos + 10;
+
+  document.getElementById("xp").innerText =
+  "⭐ Puntos: " + puntos;
+
+  localStorage.setItem("puntos", puntos);
+  localStorage.setItem("logro1", "si");
+
+}
+
+function desbloquear2(){
+
+  document.getElementById("logro2").innerText =
+  "mmmmmmmhhh🤔";
+
+  document.getElementById("link2").innerHTML =
+  '<a href="https://www.youtube.com/@vegetta777" target="_blank">ooooooh que seraaaaaa 🎙</a>';
+
+  puntos = puntos + 10;
+
+  document.getElementById("xp").innerText =
+  "⭐ Puntos: " + puntos;
+
+  localStorage.setItem("puntos", puntos);
+  localStorage.setItem("logro2", "si");
+
+}
+
+function comprobar(){
+
+  let texto =
+  document.getElementById("clave").value;
+
+  if(texto == "777"){
+
+    document.getElementById("logro3").innerText =
+    "🏆 Logro secreto desbloqueado";
+
+    document.getElementById("secreto").innerHTML =
+    '<a href="https://sites.google.com/view/01010011-01110100-01100101-011/p%C3%A1gina-principal" target="_blank">🔗 Abrir secreto</a>';
+
+    puntos = puntos + 25;
+
+    document.getElementById("xp").innerText =
+    "⭐ Puntos: " + puntos;
+
+    localStorage.setItem("puntos", puntos);
+    localStorage.setItem("logro3","si");
+
+  }
+
+}
+
+function desbloquear4(){
+
+  document.getElementById("logroXD").innerText =
+  "😡NO";
+
+  puntos = puntos + 5;
+
+  document.getElementById("xp").innerText =
+  "⭐ Puntos: " + puntos;
+
+  localStorage.setItem("puntos", puntos);
+  localStorage.setItem("logroXD","si");
+
+}
+
+function reiniciar(){
+
+  if(confirm("¿Seguro que quieres borrar todo el progreso?")){
+
+    localStorage.clear();
+    location.reload();
+
+  }
+
+}
+
+if(localStorage.getItem("logro1") == "si"){
+
+  document.getElementById("logro1").innerText =
+  "🏆 Primer logro DESBLOQUEADO";
+
+}
+
+if(localStorage.getItem("logro2") == "si"){
+
+  document.getElementById("logro2").innerText =
+  "mmmmhh...🤔";
+
+  document.getElementById("link2").innerHTML =
+  '<a href="https://www.youtube.com/@vegetta777" target="_blank">🎥 Ir al canal de Vegetta777</a>';
+
+}
+
+if(localStorage.getItem("logro3") == "si"){
+
+  document.getElementById("logro3").innerText =
+  "🏆 Logro secreto desbloqueado";
+
+  document.getElementById("secreto").innerHTML =
+  '<a href="https://sites.google.com/view/01010011-01110100-01100101-011/p%C3%A1gina-principal" target="_blank">🔗 Abrir secreto</a>';
+
+}
+
+if(localStorage.getItem("logroXD") == "si"){
+
+  document.getElementById("logroXD").innerText =
+  "😡NO";
+
+}
+
+</script>
+
+</body>
+</html>
